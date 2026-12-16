@@ -1,12 +1,10 @@
 
-name: Generate Contribution Snake
+name: Generate Contribution Graph and Snake
 
 on:
   schedule:
     - cron: "0 0 * * *"
-
   workflow_dispatch:
-
   push:
     branches:
       - main
@@ -19,7 +17,20 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Generate contribution snake
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate animated contribution graph
+        uses: leereilly/contribution-graph-art@v1
+        with:
+          github_user_name: Prisha023
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          animation_mode: "snake"
+          food_count: "5"
+          palette: "github-dark"
+          output_path: dist/contribution-graph.svg
+
+      - name: Generate snake animations
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: Prisha023
@@ -27,7 +38,7 @@ jobs:
             dist/github-contribution-grid-snake.svg?color_snake=%23D9B9C5&color_dots=%231A1118,%23492237,%2370283F,%23A65E7C,%23D9B9C5
             dist/github-contribution-grid-snake-dark.svg?color_snake=%23D9B9C5&color_dots=%231A1118,%23492237,%2370283F,%23A65E7C,%23D9B9C5
 
-      - name: Publish generated animation
+      - name: Publish generated animations
         uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
           target_branch: output
